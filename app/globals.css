@@ -1,26 +1,127 @@
 @import "tailwindcss";
 
+/* ── Carbon White (G10) — Light Theme ─────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cds-background:       #ffffff;
+  --cds-layer-01:         #f4f4f4;
+  --cds-layer-02:         #e8e8e8;
+  --cds-layer-hover:      #e0e0e0;
+  --cds-layer-selected:   #d1d1d1;
+  --cds-border-subtle:    #e0e0e0;
+  --cds-border-strong:    #8d8d8d;
+
+  --cds-text-primary:     #161616;
+  --cds-text-secondary:   #525252;
+  --cds-text-placeholder: #a8a8a8;
+  --cds-text-disabled:    #c6c6c6;
+  --cds-text-on-color:    #ffffff;
+
+  --cds-interactive:      #0f62fe;
+  --cds-interactive-hover:#0043ce;
+  --cds-focus:            #0f62fe;
+
+  --cds-support-success:  #198038;
+  --cds-support-warning:  #b28600;
+  --cds-support-error:    #da1e28;
+  --cds-support-info:     #0043ce;
+
+  --cds-tag-blue-bg:      #d0e2ff; --cds-tag-blue-text:   #0043ce;
+  --cds-tag-green-bg:     #a7f0ba; --cds-tag-green-text:  #0e6027;
+  --cds-tag-red-bg:       #ffd7d9; --cds-tag-red-text:    #750e13;
+  --cds-tag-yellow-bg:    #fdd13a; --cds-tag-yellow-text: #684e00;
+  --cds-tag-gray-bg:      #e8e8e8; --cds-tag-gray-text:   #525252;
+
+  --sidebar-w:  256px;
+  --header-h:   48px;
+  --font-sans:  'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono:  'IBM Plex Mono', 'Courier New', monospace;
+  --tr-fast:    100ms ease;
+  --tr-base:    180ms ease;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ── Carbon Gray 100 — Dark Theme ──────────────────────────────────────── */
+[data-theme="dark"] {
+  --cds-background:       #161616;
+  --cds-layer-01:         #262626;
+  --cds-layer-02:         #393939;
+  --cds-layer-hover:      #333333;
+  --cds-layer-selected:   #4a4a4a;
+  --cds-border-subtle:    #393939;
+  --cds-border-strong:    #525252;
+
+  --cds-text-primary:     #f4f4f4;
+  --cds-text-secondary:   #c6c6c6;
+  --cds-text-placeholder: #6f6f6f;
+  --cds-text-disabled:    #525252;
+  --cds-text-on-color:    #ffffff;
+
+  --cds-interactive:      #4589ff;
+  --cds-interactive-hover:#0f62fe;
+  --cds-focus:            #ffffff;
+
+  --cds-support-success:  #42be65;
+  --cds-support-warning:  #f1c21b;
+  --cds-support-error:    #fa4d56;
+  --cds-support-info:     #4589ff;
+
+  --cds-tag-blue-bg:      rgba(69,137,255,.16); --cds-tag-blue-text:   #78a9ff;
+  --cds-tag-green-bg:     rgba(66,190,101,.16); --cds-tag-green-text:  #6fdc8c;
+  --cds-tag-red-bg:       rgba(250,77,86,.16);  --cds-tag-red-text:    #ff8389;
+  --cds-tag-yellow-bg:    rgba(241,194,27,.16); --cds-tag-yellow-text: #f1c21b;
+  --cds-tag-gray-bg:      rgba(111,111,111,.2); --cds-tag-gray-text:   #c6c6c6;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Tailwind-specific overrides ───────────────────────────────────────── */
+/* Ensure Tailwind preflight doesn't fight our base styles */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Prevent unstyled content flash — color-scheme hints the browser
+     to use the correct system scrollbar and input colors immediately. */
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background: var(--cds-background);
+  color: var(--cds-text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  transition: background var(--tr-base), color var(--tr-base);
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--cds-border-subtle); }
+::-webkit-scrollbar-thumb:hover { background: var(--cds-border-strong); }
+
+:focus-visible {
+  outline: 2px solid var(--cds-focus);
+  outline-offset: 1px;
+}
+
+::selection {
+  background: rgba(15, 98, 254, 0.15);
+  color: var(--cds-text-primary);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
